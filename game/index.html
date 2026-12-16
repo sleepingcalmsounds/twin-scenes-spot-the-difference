@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Scenes — 120 Spot-the-Difference Hunts</title>
+<meta name="description" content="A spot-the-difference game with 120 procedurally generated levels across 6 worlds and 7 kinds of differences.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="hud-left">
+      <div id="game-title">TWIN SCENES</div>
+      <div id="level-name">Level 1 · Cozy Room</div>
+    </div>
+    <div class="hud-center">
+      <div class="counter found-counter">
+        <span class="counter-label">FOUND</span>
+        <span id="found-count">0/5</span>
+      </div>
+      <div class="counter remaining-counter">
+        <span class="counter-label">REMAINING</span>
+        <span id="remaining-count">5</span>
+      </div>
+      <div class="counter combo-counter" id="combo-box">
+        <span class="counter-label">COMBO</span>
+        <span id="combo-count">×1</span>
+      </div>
+    </div>
+    <div class="hud-right">
+      <div id="timer-wrap">
+        <div id="timer-text">1:35</div>
+        <div id="timer-bar-track"><div id="timer-bar"></div></div>
+      </div>
+      <div id="score-box">
+        <span class="counter-label">SCORE</span>
+        <span id="score-count">0</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="stage">
+    <figure class="panel-wrap">
+      <figcaption class="panel-tag tag-left">ORIGINAL</figcaption>
+      <canvas id="panel-left" width="900" height="705" aria-label="Original scene. Click a difference."></canvas>
+    </figure>
+    <div id="vs-badge" aria-hidden="true">VS</div>
+    <figure class="panel-wrap">
+      <figcaption class="panel-tag tag-right">CHANGED</figcaption>
+      <canvas id="panel-right" width="900" height="705" aria-label="Changed scene. Click a difference."></canvas>
+    </figure>
+  </main>
+
+  <footer id="controls">
+    <div id="button-row">
+      <button id="btn-hint" class="ctl-btn" type="button">💡 Hint <span id="hint-count">(3)</span></button>
+      <button id="btn-pause" class="ctl-btn" type="button">⏸ Pause</button>
+      <button id="btn-restart" class="ctl-btn" type="button">↻ Restart</button>
+      <button id="btn-map" class="ctl-btn" type="button">🗺 Level Map</button>
+      <button id="btn-sound" class="ctl-btn" type="button">🔊 Sound</button>
+      <span id="keys-hint">Keys: H hint · P pause · Tab switch panel · Arrows + Space aim &amp; pick</span>
+    </div>
+    <div id="stats-strip">120 LEVELS &nbsp;•&nbsp; 6 WORLDS &nbsp;•&nbsp; 7 DIFFERENCE TYPES &nbsp;•&nbsp; <span id="total-diffs">1,008</span> DIFFERENCES TO FIND</div>
+  </footer>
+
+  <div id="overlay" class="hidden" role="dialog" aria-modal="true">
+    <div id="overlay-card"></div>
+  </div>
+  <div id="toast" class="hidden" aria-live="polite"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
